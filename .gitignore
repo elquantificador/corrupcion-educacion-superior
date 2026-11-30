@@ -14,7 +14,6 @@ data/final/*
 !data/final/README.md
 
 # Datos sin descarga pública: se versionan (ver documentation/ficha.md)
-!data/raw/ab_04_19.csv
 
 # Intermedios del PDF del artículo. El PDF final, outputs/pdf/, se versiona.
 code/pdf/build/

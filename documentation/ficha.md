@@ -41,16 +41,22 @@ análisis son las personas encuestadas, con cobertura nacional.
 
 | Fuente | Institución | Periodo | Acceso | Script |
 |---|---|---|---|---|
-| Barómetro de las Américas (AmericasBarometer), Ecuador, base preparada por LIDE | LAPOP (Latin American Public Opinion Project, Vanderbilt University), www.LapopSurveys.org | Rondas 2004, 2006, 2008, 2010, 2012, 2014, 2016 y 2019 | Versionada en `data/raw/ab_04_19.csv` | `code/analysis/01_describe_coimas.R` |
+| Barómetro de las Américas (AmericasBarometer), Ecuador, base preparada por LIDE | LAPOP (Latin American Public Opinion Project, Vanderbilt University), www.LapopSurveys.org | Rondas 2004, 2006, 2008, 2010, 2012, 2014, 2016 y 2019 | Descarga manual desde LAPOP Lab; no se redistribuye | `code/analysis/01_describe_coimas.R` |
 
-El script original descargaba la base de
-`laboratoriolide/americas-barometer` (archivo `ab_04_09.csv`, que contiene las
-rondas 2004 a 2019) si faltaba la copia local. Ese repositorio ya no existe de
-forma pública; la base equivalente está en el repositorio privado
-`laboratoriolide/datos-americas-barometer`. Por eso la copia de `data/raw/` se
-conserva versionada y el script ya no intenta descargarla. Es el mismo archivo
-que usa `homosexualidad-ecu-percepciones` (mismo hash MD5). Los términos de uso
-de los datos originales los fija LAPOP (ver `DATA-NOTICE.md`).
+Las bases del Barómetro de las Américas (AmericasBarometer) no se incluyen en
+este repositorio. El acuerdo de uso de LAPOP Lab no permite distribuir,
+compartir ni publicar los datos en ninguna forma; solo permite compartir el
+código de replicación. Descárgalas gratis desde el sitio oficial de LAPOP Lab,
+en el Center for Global Democracy de Vanderbilt University:
+https://www.vanderbilt.edu/center-for-global-democracy/data/
+Al entrar aceptas su acuerdo de uso. Toda publicación que use estos datos debe
+incluir la nota: "These data were supplied by LAPOP Lab at Vanderbilt
+University, which takes no responsibility for any interpretation of the data."
+
+`data/raw/ab_04_19.csv` es el subconjunto de Ecuador, rondas 2004 a 2019
+(17.992 filas), del archivo combinado de LAPOP (Grand Merge). Para
+reproducirlo, descarga el Grand Merge desde el sitio de LAPOP Lab, filtra
+Ecuador y las rondas 2004 a 2019 y guárdalo como `data/raw/ab_04_19.csv`.
 
 ## Salidas
 

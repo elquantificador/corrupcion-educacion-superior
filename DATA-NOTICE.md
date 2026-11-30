@@ -8,8 +8,8 @@ reutilizarlos.
 
 Carpetas con datos de fuente externa:
 
-- `data/raw/`: la base de LAPOP preparada por LIDE se versiona porque ya no se
-  puede descargar de forma pública.
+- `data/raw/`: la base de LAPOP no se incluye, porque su acuerdo de uso no
+  permite redistribuirla. Se descarga desde https://www.vanderbilt.edu/center-for-global-democracy/data/.
 
 Lo que LIDE sí produce, como tablas derivadas y resultados agregados, se
 distribuye bajo CC BY-NC 4.0 según `LICENSE-content`.
