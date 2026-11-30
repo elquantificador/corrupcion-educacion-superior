@@ -1,8 +1,7 @@
 # Ficha del artículo
 
-Completa esta ficha al crear el repositorio y mantenla al día. Es el único
-lugar con datos propios del artículo; el README es igual en todos los
-repositorios.
+Es el único lugar con datos propios del artículo; el README es igual en todos
+los repositorios.
 
 ## Identificación
 
@@ -10,67 +9,75 @@ repositorios.
 - **Descripción del repositorio:** Artículo del Quantificador sobre corrupción en ámbitos educativos.
 - **Autoría:** Romina Estévez
 - **Fecha de publicación:** 2023-07-30
-- **Artículo publicado:** https://elquantificador.org/post/corrupcion/2023-07-30-corrupcion-y-acceso-a-la-educacion-superior-publica-en-ecuador/
+- **Artículo publicado:** https://elquantificador.org/post/politica/2023-07-30-corrupcion-y-acceso-a-la-educacion-superior-publica-en-ecuador/
 - **Categoría:** Política (el sitio también lo clasifica en Educación y en Valores y comportamiento)
 - **Edición:** Febrero - Agosto 2023
 
 ## Estado
 
-Publicado el 2023-07-30.
+Publicado el 2023-07-30. El repositorio se adaptó a la estructura de la
+plantilla en noviembre de 2026: `Rscript MASTER.R` corre de punta a punta y
+reproduce las cifras de las figuras publicadas.
 
 ## Pregunta y alcance
 
 El artículo pregunta cómo ha influido el sistema de ingreso a la universidad
 pública (examen centralizado o ingreso descentralizado) en la corrupción en
 ámbitos educativos en Ecuador. Usa las rondas 2004 a 2019 del Barómetro de las
-Américas de LAPOP para estimar, con diseño muestral, el porcentaje de personas
-que pagaron un soborno en escuelas o colegios en los últimos 12 meses y el
-porcentaje que considera justificable pagar un soborno. La unidad de análisis
-son las personas encuestadas, con cobertura nacional.
+Américas de LAPOP para estimar, con diseño muestral (UPM `upm`, estrato
+`estratopri`, ponderador `weight1500`), el porcentaje de personas que pagaron
+un soborno en escuelas o colegios en los últimos 12 meses (`exc16`) y el
+porcentaje que considera justificable pagar un soborno (`ctol`). La unidad de
+análisis son las personas encuestadas, con cobertura nacional.
 
 ## Requisitos
 
-- R: no documentada en el repositorio.
-- Paquetes de R: dplyr, ggplot2, here, knitr (para renderizar el `.Rmd`),
-  scales, survey, tidyverse.
+- R 4.5.2 (versión con la que se verificó la corrida de noviembre de 2026).
+- Paquetes de R: dplyr, ggplot2, purrr, scales, survey, tidyverse. Las
+  versiones usadas quedan en `outputs/tables/session_info.txt`.
+- No se requieren pasos manuales: la base ya está en `data/raw/`.
 
 ## Fuentes de datos
 
 | Fuente | Institución | Periodo | Acceso | Script |
 |---|---|---|---|---|
-| Barómetro de las Américas (AmericasBarometer), Ecuador | LAPOP (Latin American Public Opinion Project, Vanderbilt University), www.LapopSurveys.org | Rondas 2004, 2006, 2008, 2010, 2012, 2014, 2016 y 2019 | Copia local en `data/ab_04_19.csv`; si falta, el script la descarga desde el repositorio `laboratoriolide/americas-barometer` en GitHub | `code/LAPOP.R` |
+| Barómetro de las Américas (AmericasBarometer), Ecuador, base preparada por LIDE | LAPOP (Latin American Public Opinion Project, Vanderbilt University), www.LapopSurveys.org | Rondas 2004, 2006, 2008, 2010, 2012, 2014, 2016 y 2019 | Versionada en `data/raw/ab_04_19.csv` | `code/analysis/01_describe_coimas.R` |
 
-El archivo remoto se llama `ab_04_09.csv`, pero contiene las rondas 2004 a 2019
-(verificado). El CSV es una compilación de LIDE de las bases públicas de LAPOP. Los
-términos de uso de los datos originales los fija LAPOP (ver `DATA-NOTICE.md`).
+El script original descargaba la base de
+`laboratoriolide/americas-barometer` (archivo `ab_04_09.csv`, que contiene las
+rondas 2004 a 2019) si faltaba la copia local. Ese repositorio ya no existe de
+forma pública; la base equivalente está en el repositorio privado
+`laboratoriolide/datos-americas-barometer`. Por eso la copia de `data/raw/` se
+conserva versionada y el script ya no intenta descargarla. Es el mismo archivo
+que usa `homosexualidad-ecu-percepciones` (mismo hash MD5). Los términos de uso
+de los datos originales los fija LAPOP (ver `DATA-NOTICE.md`).
 
 ## Salidas
 
-- `figures/grafico_pago_coimas.png`: porcentaje de personas que pagaron coimas
-  en planteles educativos en los últimos 12 meses, por ronda, con intervalos de
-  confianza del 95 %.
-- `figures/grafico_pago_coimas_justificable.png`: porcentaje de personas que
-  consideran justificable pagar un soborno, por ronda.
-- `figures/grafico_postulantes.png`: figura presente en el repositorio; ningún
-  script ni el `.Rmd` la genera o la cita.
-- `report/report.docx` y `report/report.html`: versiones renderizadas de
-  `report/report.Rmd`.
+- `outputs/graphs/grafico_pago_coimas.png`: porcentaje de personas que pagaron
+  coimas en planteles educativos en los últimos 12 meses, por ronda, con
+  intervalos de confianza del 95 % (primer gráfico del artículo).
+- `outputs/graphs/grafico_pago_coimas_justificable.png`: porcentaje de
+  personas que consideran justificable pagar un soborno, por ronda (segundo
+  gráfico).
+- `outputs/graphs/grafico_postulantes.png`: figura antigua; ningún script ni
+  el texto la usan.
+- `outputs/tables/session_info.txt`: registro de la corrida.
 
-## Cómo replicar en este repositorio
+Las figuras de `article/images/` son las publicadas y el pipeline no las
+sobrescribe. La corrida de noviembre de 2026 reproduce las cifras de esas
+figuras y del texto (9,2 % en 2014 y cerca de 22 % en 2016 y 2019); solo
+cambia el color del texto de los ejes, por la versión actual de ggplot2.
 
-Este repositorio no tiene `MASTER.R`. El README anterior solo indica clonar o
-descargar el repositorio y ejecutar los scripts; el orden siguiente se deduce de
-los archivos:
+## Cambios al adaptar el repositorio
 
-1. Clona o descarga el repositorio y ábrelo con `corrupcion-educacion-superior.Rproj`.
-2. Ejecuta `code/LAPOP.R` con la raíz del repositorio como directorio de
-   trabajo. Lee `data/ab_04_19.csv` (si falta, lo descarga), declara el diseño muestral (UPM
-   `upm`, estrato `estratopri`, ponderador `weight1500`), estima por año las
-   variables `exc16` y `ctol` y guarda dos figuras en `figures/` (crea la
-   carpeta si no existe). Todas las rutas son relativas a la raíz.
-3. Renderiza `report/report.Rmd` (Word o HTML) para regenerar el texto. Inserta
-   las figuras de `figures/` y toma las referencias de `report/refs.bib` y
-   `report/style.csl`.
+- `code/LAPOP.R` pasó a `code/analysis/01_describe_coimas.R`.
+- `data/ab_04_19.csv` pasó a `data/raw/`; las figuras de `figures/` a
+  `outputs/graphs/`; el informe `report/` (Rmd, HTML, Word y referencias) a
+  `documentation/archive/report/`, sin cambios.
+- En el script solo cambiaron las rutas, la instalación condicional de
+  paquetes por `library()` (se quitó `here`, que no se usaba) y la descarga
+  condicional de la base, que apuntaba a una URL que ya no existe.
 
 ## README anterior
 
