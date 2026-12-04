@@ -13,7 +13,8 @@
 library(purrr)
 
 pipeline_scripts <- c(
-  "code/analysis/01_describe_coimas.R"
+  "code/analysis/01_describe_coimas.R",
+  "code/analysis/02_export_observable_json.R"
 )
 
 # 1. Run the pipeline ----
