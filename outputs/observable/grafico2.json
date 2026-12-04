@@ -1,0 +1,70 @@
+{
+  "id": "coimas-2023-grafico2",
+  "kind": "bar-ci",
+  "config": {
+    "x": "year",
+    "y": "value",
+    "low": "low",
+    "high": "high",
+    "bar_color": "#2E5994",
+    "value_format": "percent_points",
+    "y_domain": [0, 30],
+    "y_ticks": [0, 10, 20, 30],
+    "heading": {
+      "title": "Pagar coimas es justificable",
+      "subtitle": "¿Cree que como están las cosas a veces se justifica pagar una coima/soborno?"
+    },
+    "source_note": "Las cifras representan el % de personas que consideran que a veces el pago de sobornos es justificable, donde 0 significa que no justifica y 1 que sí lo hace. Las barras representan intervalos de confianza del 95% con errores ajustados por diseño muestral multietapa estratificado. Fuente: El Barómetro de las Américas por el Proyecto de Opinión Pública de América Latina (LAPOP), www.LapopSurveys.org."
+  },
+  "source_script": "code/analysis/02_export_observable_json.R",
+  "data": [
+    {
+      "year": "2004",
+      "value": 19.1911,
+      "low": 16.0677,
+      "high": 22.3146
+    },
+    {
+      "year": "2006",
+      "value": 21.171,
+      "low": 18.6697,
+      "high": 23.6723
+    },
+    {
+      "year": "2008",
+      "value": 18.0754,
+      "low": 14.8844,
+      "high": 21.2663
+    },
+    {
+      "year": "2010",
+      "value": 15.5784,
+      "low": 13.0097,
+      "high": 18.1471
+    },
+    {
+      "year": "2012",
+      "value": 19.4964,
+      "low": 17.0507,
+      "high": 21.9421
+    },
+    {
+      "year": "2014",
+      "value": 13.5922,
+      "low": 10.8661,
+      "high": 16.3184
+    },
+    {
+      "year": "2016",
+      "value": 27.1832,
+      "low": 24.8038,
+      "high": 29.5626
+    },
+    {
+      "year": "2019",
+      "value": 25.38,
+      "low": 22.8403,
+      "high": 27.9198
+    }
+  ]
+}
